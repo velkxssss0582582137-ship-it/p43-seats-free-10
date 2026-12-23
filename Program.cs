@@ -1,37 +1,37 @@
 class Program
 {
-        static int FreeInRow(char[,] plan, int row)
+    static int FreeInRow(char[,] plan, int row) // c - column - столбец
     {
         int count = 0;
-        for (int c = 0; c < plan.GetLength(1); c++)
+        for (int c = 0; c < plan.GetLength(1); c++) //в одном ряду идем ко столбцам слева направо 
             if (plan[row, c] == '.')
                 count++;
         return count;
     }
 
-    static int FreeTotal(char[,] plan)
+    static int FreeTotal(char[,] plan) // r - row - строка
     {
         int total = 0;
-        for (int r = 0; r < plan.GetLength(0); r++)
+        for (int r = 0; r < plan.GetLength(0); r++) // используем первый метод FreeInRow чтобы посчитать количество свободных мест в каждом ряду и суммируем их
             total += FreeInRow(plan, r);
         return total;
     }
 
     static string FindPair(char[,] plan)
     {
-        for (int r = 0; r < plan.GetLength(0); r++)
-            for (int c = 0; c < plan.GetLength(1) - 1; c++)
-                if (plan[r, c] == '.' && plan[r, c + 1] == '.')
-                    return $"ряд {r + 1}, места {c + 1} и {c + 2}";
+        for (int r = 0; r < plan.GetLength(0); r++) // перебирает ряды сверху вниз
+            for (int c = 0; c < plan.GetLength(1) - 1; c++) // внутри текущего ряда перебираем места слева направо, кроме последнего чтобы не выйти за границы массива
+                if (plan[r, c] == '.' && plan[r, c + 1] == '.') // метод проверяет, есть ли два соседних свободных места в ряду
+                    return $"ряд {r + 1}, места {c + 1} и {c + 2}"; // если такие места найдены, возвращаем строку с номером ряда и номерами мест, индексы + 1, так как в массиве начинается с 0
         return "нет";
     }
 
     static string PlanLine(char[,] plan, int row)
     {
-        string line = $"{row + 1} |";
-        for (int c = 0; c < plan.GetLength(1); c++)
-            line += " " + plan[row, c];
-        return line;
+        string line = $"{row + 1} |"; // интерполируем строку с номером ряда индекс + 1 и символом |
+        for (int c = 0; c < plan.GetLength(1); c++) // перебираем все места в ряду слева направо
+            line += " " + plan[row, c]; // добавляем к строке символ места с пробелом перед ним
+        return line; // возвращаем переменную строки которая накопила в себе все символы ряда с пробелами между ними
     }
 
     static void Main()
